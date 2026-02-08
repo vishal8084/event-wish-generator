@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wish Maker Pro ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+        
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: bgMove 15s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+
+        @keyframes bgMove {
+            0% { background-position: 0% 50% }
+            50% { background-position: 100% 50% }
+            100% { background-position: 0% 50% }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            width: 100%;
+            max-width: 450px; 
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+            text-align: center;
+            backdrop-filter: blur(15px);
+            position: relative;
+            z-index: 5;
+            transition: all 0.3s ease;
+        }
+
+      
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+                border-radius: 20px;
+            }
+            h2 { font-size: 22px; }
+            button { padding: 14px 30px; font-size: 16px; }
+        }
+
+        .step { display: none; }
+        .step.active { display: block; animation: zoomIn 0.5s ease; }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h2 { color: #d63384; margin-bottom: 20px; font-weight: 600; }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border-radius: 15px;
+            border: 2px solid #ffd1dc;
+            font-size: 16px;
+            outline: none;
+            background: white;
+            color: #444;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #ff4b7d, #ff85a1);
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%; 
+        }
+
+        button:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(255, 75, 125, 0.4); }
+
+        .photo-frame {
+            width: 130px;
+            height: 130px;
+            margin: 15px auto;
+            border-radius: 50%;
+            border: 4px solid #ff4b7d;
+            padding: 5px;
+            background: white;
+            overflow: hidden;
+        }
+
+        .photo { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+
+        #dynamicHeading { color: #d63384; font-size: 24px; margin-bottom: 10px; }
+
+        .line { 
+            opacity: 0; 
+            animation: fadeInUp 0.8s forwards; 
+            margin-bottom: 10px;
+            display: block;
+            color: #333;
+            font-weight: 500;
+            font-size: 17px;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fx { position: absolute; font-size: 28px; pointer-events: none; z-index: 1; animation: floatUp 6s linear forwards; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            z-index: 100;
+            background: white;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<audio id="bgMusic" loop preload="auto"></audio>
+<div id="musicToggle" onclick="toggleMusic()">🎵</div>
+
+<div class="container">
+    <div class="step active">
+        <h2>✨ Wish Maker Pro</h2>
+        <p>Surprise your loved ones with a musical wish!</p>
+        <button onclick="startApp()">Start Now ➜</button>
+    </div>
+
+    <div class="step">
+        <h2>Select Occasion 🌟</h2>
+        <select id="occasion">
+            <option value="">-- Choose Event --</option>
+            <option value="birthday">Grand Birthday 🎂</option>
+            <option value="anniversary">Perfect Anniversary 💍</option>
+            <option value="love">Heartfelt Love ❤️</option>
+            <option value="congrats">Big Success 🎉</option>
+            <option value="newjob">New Job 💼</option>
+            <option value="house">New Home 🏠</option>
+            <option value="grad">Graduation 🎓</option>
+            <option value="baby">New Baby 👶</option>
+        </select>
+        <button onclick="validateStep('occasion', 'Please select an occasion!')">Continue ➜</button>
+    </div>
+
+    <div class="step">
+        <h2>Recipient's Name 👤</h2>
+        <input type="text" id="name" placeholder="Name of person..." required>
+        <button onclick="validateName()">Next Step ➜</button>
+    </div>
+
+    <div class="step">
+        <h2>Add a Portrait 📷</h2>
+        <input type="file" id="fileInput" accept="image/*" onchange="loadPhoto(event)">
+        <div class="photo-frame" id="previewFrame" style="display:none;">
+            <img id="preview" class="photo">
+        </div>
+        <button onclick="validatePhoto()">Next Step ➜</button>
+    </div>
+
+    <div class="step">
+        <h2>The Connection? 🤝</h2>
+        <select id="relation">
+            <option value="">-- Choose Relationship --</option>
+            <option value="mother">Beloved Mother 🤱</option>
+            <option value="father">Hero Father 👨</option>
+            <option value="partner">Dearest Partner ❤️</option>
+            <option value="bestie">Best Friend Forever 🫂</option>
+            <option value="sibling">Amazing Sibling 👦👧</option>
+            <option value="teacher">Respected Teacher 🎓</option>
+            <option value="boss">Mentor/Boss 🧑‍💼</option>
+            <option value="crush">Special Someone 😍</option>
+        </select>
+        <button onclick="validateRelation()">Generate Magic ✨</button>
+    </div>
+
+    <div class="step">
+        <h2 id="dynamicHeading"></h2>
+        <div class="photo-frame">
+            <img id="finalPhoto" class="photo" src="">
+        </div>
+        <div id="wish"></div>
+        <button onclick="location.reload()" style="background: #333; margin-top: 20px;">Make Another 🔄</button>
+    </div>
+</div>
+
+<script>
+let current = 0;
+const steps = document.querySelectorAll(".step");
+let photoSrc = "";
+const audio = document.getElementById("bgMusic");
+
+const songs = {
+    birthday: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+    anniversary: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+    love: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+    congrats: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
+    newjob: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3",
+    house: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3",
+    grad: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3",
+    baby: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3"
+};
+
+function startApp() {
+    audio.play().then(() => { audio.pause(); audio.currentTime = 0; }).catch(e => console.log(e));
+    nextStep();
+}
+
+function nextStep() {
+    steps[current].classList.remove("active");
+    current++;
+    steps[current].classList.add("active");
+}
+
+// VALIDATIONS
+function validateStep(id, msg) {
+    if (!document.getElementById(id).value) alert(msg);
+    else nextStep();
+}
+
+function validateName() {
+    if (document.getElementById("name").value.trim() === "") alert("Please enter a name!");
+    else nextStep();
+}
+
+function validatePhoto() {
+    if (!photoSrc) alert("Please upload a photo!");
+    else nextStep();
+}
+
+function validateRelation() {
+    if (!document.getElementById("relation").value) alert("Please select relationship!");
+    else showWish();
+}
+
+function loadPhoto(e) {
+    if(e.target.files[0]) {
+        photoSrc = URL.createObjectURL(e.target.files[0]);
+        document.getElementById("preview").src = photoSrc;
+        document.getElementById("previewFrame").style.display = "block";
+    }
+}
+
+function showWish() {
+    const name = document.getElementById("name").value || "Legend";
+    const occ = document.getElementById("occasion").value;
+    const rel = document.getElementById("relation").value;
+    
+    steps[current].classList.remove("active");
+    current++;
+    steps[current].classList.add("active");
+
+    const headings = { birthday: "Happy Birthday! 🎂", anniversary: "Happy Anniversary! 💍", love: "All My Love ❤️", congrats: "Huge Congrats! 🎉", newjob: "Best of Luck! 💼", house: "New Home! 🏠", grad: "Happy Graduation! 🎓", baby: "Welcome Baby! 👶" };
+    document.getElementById("dynamicHeading").innerText = headings[occ];
+    document.getElementById("finalPhoto").src = photoSrc;
+
+    audio.src = songs[occ] || songs.congrats;
+    audio.load();
+    audio.play().then(() => document.getElementById("musicToggle").style.display = "flex");
+
+    let intro = "";
+    if(rel === "mother") intro = "To the world's best Mother,";
+    if(rel === "father") intro = "To my hero Father,";
+    if(rel === "partner") intro = "To my Soulmate,";
+    if(rel === "bestie") intro = "To my Best Friend,";
+    if(rel === "sibling") intro = "To my Amazing Sibling,";
+    if(rel === "teacher") intro = "To my Teacher,";
+    if(rel === "boss") intro = "To my Mentor,";
+    if(rel === "crush") intro = "To my special one,";
+
+    const wishes = {
+        birthday: `${intro}\nWishing you, ${name}, a very Happy Birthday! 🎂\n\nMay your year be filled with laughter,\nlimitless success, and pure magic. ✨`,
+        anniversary: `${intro}\nHappy Anniversary, ${name}! 💍\n\nMay our beautiful bond grow stronger.\nHere's to a lifetime of love and togetherness! ❤️`,
+        love: `${intro}\n${name}, I love you more than words can say! ❤️\n\nYou are my home, my peace, and my joy.\nEvery second with you is a gift! 🥰`,
+        congrats: `${intro}\nCongratulations on your success, ${name}! 🎉\n\nYou've proven that hard work pays off.\nKeep reaching for the stars! 🏆`,
+        newjob: `${intro}\nCongrats on the New Job, ${name}! 💼\n\nWishing you a brilliant career ahead! 🚀`,
+        house: `${intro}\nCongrats on your New Home, ${name}! 🏠\n\nMay this house be filled with love forever! 🥂`,
+        grad: `${intro}\nHappy Graduation, ${name}! 🎓\n\nThe world is waiting for your brilliance! 🌟`,
+        baby: `${intro}\nWelcome to the world! 👶\n\nCongratulations ${name} on your new bundle of joy! 🍼`
+    };
+
+    const box = document.getElementById("wish");
+    box.innerHTML = "";
+    wishes[occ].split("\n").forEach((line, i) => {
+        if(line.trim() !== "") {
+            let d = document.createElement("span");
+            d.className = "line";
+            d.style.animationDelay = (i * 0.7) + "s";
+            d.innerText = line;
+            box.appendChild(d);
+        }
+    });
+    startEffects(occ);
+}
+
+function toggleMusic() {
+    if (audio.paused) audio.play(); else audio.pause();
+}
+
+function startEffects(occ) {
+    const icons = { birthday: "🎈", anniversary: "💖", love: "❤️", congrats: "⭐", newjob: "💼", house: "🔑", grad: "🎊", baby: "🍼" };
+    let icon = icons[occ] || "✨";
+    for (let i = 0; i < 25; i++) {
+        setTimeout(() => {
+            let e = document.createElement("div");
+            e.className = "fx";
+            e.innerText = icon;
+            e.style.left = Math.random() * 95 + "vw";
+            e.style.animationDuration = (4 + Math.random() * 3) + "s";
+            document.body.appendChild(e);
+            setTimeout(() => e.remove(), 6000);
+        }, i * 250);
+    }
+}
+</script>
+</body>
+</html>
